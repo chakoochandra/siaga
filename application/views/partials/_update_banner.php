@@ -3,15 +3,58 @@
 	$channel = isset($update_banner_data['channel']) ? $update_banner_data['channel'] : 'stable';
 	$is_admin = isset($this->ion_auth) && $this->ion_auth->logged_in() && $this->ion_auth->is_admin();
 	$is_logged_in = isset($this->ion_auth) && $this->ion_auth->logged_in();
+
+	// Folders the update writes: the update is only offered when all of them are writable (Updater::apply() checks it again).
+	// Visitors see the status; the paths, files and commands are for administrators.
+	$this->load->library('update_permissions');
+	$perm_ok    = $this->update_permissions->ok();
+	$perm_items = $this->update_permissions->report();
+	$perm_fix   = $is_admin && !$perm_ok ? $this->update_permissions->fix_commands() : array();
 ?>
 	<div id="update-banner" class="alert alert-warning">
 		<strong>Tersedia pembaruan: v<span id="ub-version"><?= htmlspecialchars($manifest['version']) ?></span></strong> [<span id="ub-channel-name"><?= htmlspecialchars($channel) ?></span>]
 		<p id="ub-changelog">Catatan pembaruan: <?= nl2br(htmlspecialchars(isset($manifest['changelog']) ? $manifest['changelog'] : '')) ?></p>
-		<div class="alert alert-info mt-2 mb-2">
-			<strong>Sebelum memperbarui, pastikan izin direktori sudah benar dengan menjalankan:</strong><br>
-			<code>chown apache:apache -R /var/www/html/siaga</code> [ganti <code>siaga</code> apabila nama folder aplikasi anda berbeda]
+		<div class="alert <?= $perm_ok ? 'alert-success' : 'alert-danger' ?> mt-2 mb-2" id="ub-permissions">
+			<strong><?= $perm_ok ? 'Izin folder sudah benar, pembaruan siap dijalankan.' : 'Pembaruan belum bisa dijalankan: ada folder yang tidak bisa ditulis oleh server.' ?></strong>
+			<ul class="list-unstyled mt-2 mb-0">
+				<?php foreach ($perm_items as $item): ?>
+					<li>
+						<i class="fas <?= $item['ok'] ? 'fa-check' : 'fa-times' ?>" aria-hidden="true"></i>
+						<code><?= htmlspecialchars($is_admin ? $item['path'] : $item['label']) ?></code>:
+						<?php if ($item['ok']): ?>
+							bisa ditulis
+						<?php elseif ($item['missing']): ?>
+							<strong>folder tidak ditemukan</strong>
+						<?php else: ?>
+							<strong>tidak bisa ditulis</strong> (<?= (int) $item['count'] ?> folder/berkas)
+							<?php if ($is_admin): ?>
+								<ul class="small mb-1">
+									<?php foreach ($item['examples'] as $path): ?><li><?= htmlspecialchars($path) ?></li><?php endforeach; ?>
+									<?php if ($item['count'] > count($item['examples'])): ?><li>dan <?= (int) $item['count'] - count($item['examples']) ?> lainnya</li><?php endif; ?>
+								</ul>
+							<?php endif; ?>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<?php if ($is_admin && !$perm_ok): ?>
+				<hr>
+				<?php if ($perm_fix): ?>
+					<div>Jalankan sebagai root di server, lalu periksa lagi:</div>
+					<pre class="mb-0"><code><?= htmlspecialchars(implode("\n", $perm_fix)) ?></code></pre>
+				<?php else: ?>
+					<div>Beri pengguna yang menjalankan server web izin Modify pada folder aplikasi dan hilangkan atribut Read-only pada berkas di atas, lalu periksa lagi.</div>
+				<?php endif; ?>
+			<?php endif; ?>
 		</div>
-		<?php if ($is_admin): ?>
+		<?php if (!$perm_ok): ?>
+			<button type="button" onclick="location.reload()" class="btn btn-sm btn-secondary">Periksa lagi</button>
+			<?php if (!$is_logged_in): ?>
+				<button type="button" onclick="openLoginModal()" class="btn btn-sm btn-outline-danger">Login admin untuk melihat rincian</button>
+			<?php elseif (!$is_admin): ?>
+				<small class="text-muted">Hubungi admin untuk memperbaiki izin folder.</small>
+			<?php endif; ?>
+		<?php elseif ($is_admin): ?>
 			<button onclick="applyUpdate(this)" class="btn btn-sm btn-primary">Perbarui sekarang</button>
 		<?php elseif (!$is_logged_in): ?>
 			<button type="button" onclick="openLoginModal()" class="btn btn-sm btn-danger">Login untuk mengupdate</button>
@@ -229,7 +272,7 @@
 		window._pendingManifest = <?= json_encode($manifest) ?>;
 
 		function applyUpdate(btn) {
-			if (!confirm('Sebelum memperbarui, pastikan izin direktori sudah benar dengan menjalankan:\n\nchown apache:apache -R /var/www/html/nama_folder_aplikasi\n\nIni akan membuat cadangan sistem Anda dan menerapkan pembaruan v' + window._pendingManifest.version + '. Lanjutkan?')) return;
+			if (!confirm('Ini akan membuat cadangan sistem Anda dan menerapkan pembaruan v' + window._pendingManifest.version + '. Lanjutkan?')) return;
 			html5BusyShow();
 			btn.disabled = true;
 			btn.textContent = 'Memperbarui...';
@@ -253,6 +296,9 @@
 						location.reload();
 					} else if (data.status === 'up_to_date') {
 						alert('Sistem sudah up to date (v' + (data.current_version || window._pendingManifest.version) + '). Halaman akan dimuat ulang.');
+						location.reload();
+					} else if (data.status === 'not_writable') { // the folders changed since this page was opened; nothing was done
+						alert(data.message);
 						location.reload();
 					} else {
 						alert('Pembaruan gagal: ' + data.message + '\nSistem Anda tidak diubah — dikembalikan dari cadangan secara otomatis.');

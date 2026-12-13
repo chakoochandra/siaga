@@ -1,5 +1,17 @@
 ### Update logs:
 
+#### Version 3.50 (13/12/2026)
+**Optimasi**
+- UPDATE halaman, CSS, dan JavaScript dikirim dalam bentuk terkompresi (Apache mod_deflate)
+- UPDATE gambar, CSS, JavaScript, dan font disimpan di browser sehingga tidak diunduh ulang setiap membuka halaman (Apache mod_headers)
+- UPDATE file CSS tema diperkecil
+
+**Tampilan & perbaikan lain**
+- UPDATE banner pembaruan menampilkan status izin tulis folder aplikasi. Tombol pembaruan hanya muncul bila semua folder bisa ditulis
+- FIX formulir gagal dikirim ("The action you have requested is not allowed") bila halaman terlalu lama dibuka atau dibuka di beberapa tab
+- UPDATE halaman 404 baru berbahasa Indonesia
+- FIX judul ganda pada jendela detail relaas dan detail web
+
 #### Version 3.45 (28/09/2026)
 - ADDED opsional kirim jadwal sidang ke pihak beserta QR / Barcode nomor perkara. Disable/Enable pada menu konfigurasi (ENABLE_SIDANG_QR, ENABLE_SIDANG_BARCODE)
 

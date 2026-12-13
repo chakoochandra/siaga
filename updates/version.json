@@ -1,11 +1,11 @@
 {
-    "version": "3.45",
-    "released_at": "2026-09-28 23:01:00",
+    "version": "3.50",
+    "released_at": "2026-12-13 22:41:29",
     "min_supported_version": "2.0",
-    "package_url": "https://raw.githubusercontent.com/chakoochandra/siaga/refs/heads/main/updates/release-3.45.zip",
-    "checksum_sha256": "338085b8a598a51efb45d85079ff8219d8af68dc22879206f2162657c3d444f5",
+    "package_url": "https://raw.githubusercontent.com/chakoochandra/siaga/refs/heads/main/updates/release-3.50.zip",
+    "checksum_sha256": "1c0e62623cfc2ec126855b75bd49e734f26749cb87fcb13cdd4ef087b861d196",
     "mandatory": true,
-    "changelog": "added jadwal sidang QR/Barcode (Optional)",
+    "changelog": "optimization",
     "excluded_from_overwrite": [
         "updates/",
         "uploads/",
