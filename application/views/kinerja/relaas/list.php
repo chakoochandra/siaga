@@ -7,9 +7,11 @@
 	<?php $theTime = time() ?>
 
 	<div class="card leaves">
+		<?php if (!$this->input->is_ajax_request()): // the window already shows the title ?>
 		<div class="card-header leaves align-items-center">
 			<h5 id="sidang-title" class="m-0"><?php echo $title ?></h5>
 		</div>
+		<?php endif ?>
 
 		<div class="callout callout-danger">
 			<h6>PERHATIAN</h6>

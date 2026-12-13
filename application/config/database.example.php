@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
+// Di Windows gunakan '127.0.0.1', bukan 'localhost': 'localhost' dicoba lewat IPv6 (::1) dulu, ~2 detik per koneksi
 $db_host = 'localhost';
 $db_user = 'root';
 $db_pass = '';

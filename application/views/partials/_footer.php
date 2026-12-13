@@ -533,7 +533,7 @@ $settingsFabItems = [
 	[
 		'url' => '#',
 		'icon' => 'fas fa-code-branch',
-		'label' => '<small>Versi ' . ($CI->updater_lib->get_current_version() ?: '1.0') . '<br>Load Time : ' . $this->benchmark->elapsed_time('code_start', 'code_end') . 'Sec.&nbsp;</br>Memory Usage : ' . round(memory_get_peak_usage(false) / 1048576, 2) . '/' . ini_get('memory_limit') . '</small>',
+		'label' => '<small>Versi ' . ($CI->config->item('APP_VERSION') ?: '1.0') . '<br>Load Time : ' . $this->benchmark->elapsed_time('code_start', 'code_end') . 'Sec.&nbsp;</br>Memory Usage : ' . round(memory_get_peak_usage(false) / 1048576, 2) . '/' . ini_get('memory_limit') . '</small>',
 		'title' => 'Versi Aplikasi',
 		'raw_label' => true,
 	],
@@ -816,6 +816,8 @@ foreach ($fabGroupsPresent as $key => $present) {
 <script>
 	window.ASSET_URL_PREFIX = "<?php echo rtrim(asset_url(''), '/') . '/'; ?>";
 </script>
+<!-- forms and AJAX send the CSRF cookie's current value (assets/js/csrf.js) -->
+<script src="<?php echo asset_url('assets/js/csrf.js') ?>" data-token-name="<?php echo html_escape($this->security->get_csrf_token_name()) ?>" data-cookie-name="<?php echo html_escape($this->config->item('cookie_prefix') . $this->config->item('csrf_cookie_name')) ?>"></script>
 <script src="<?php echo asset_url('assets/js/main.js'); ?>"></script>
 <script src="<?php echo asset_url('assets/js/color.js'); ?>"></script>
 

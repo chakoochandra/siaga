@@ -1,12 +1,18 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
+
+// show_error(..., 404), e.g. a missing file: the 404 page
+if (isset($status_code) && (int) $status_code === 404) {
+	include __DIR__ . DIRECTORY_SEPARATOR . 'error_404.php';
+	return;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 	<meta charset="utf-8">
-	<title>404 Page Not Found</title>
+	<title><?php echo htmlspecialchars(strip_tags($heading), ENT_QUOTES, 'UTF-8'); ?></title>
 	<style type="text/css">
 		::selection {
 			background-color: #E13300;

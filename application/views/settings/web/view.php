@@ -1,9 +1,11 @@
 <div class="row">
 	<div class="col-12">
 		<div class="card">
+			<?php if (!$this->input->is_ajax_request()): // the window already shows the title ?>
 			<div class="card-header">
 				<h5 class="card-title">Detail Web: <?php echo $data->name ?></h5>
 			</div>
+			<?php endif ?>
 			<div class="card-body">
 				<div class="mb-3 text-end">
 					<a href="<?php echo base_url("settings/web/save/{$data->id}") ?>" class="btn btn-outline-primary btn-modal" title="Edit Web">

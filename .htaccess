@@ -1,5 +1,10 @@
 <IfModule mod_rewrite.c>
     RewriteEngine on
+
+    # Never served: the update backups (writable/backups holds full database dumps), caches, and hidden files (.git, .env)
+    RewriteRule ^writable(/|$) - [F,L]
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     <IfModule mod_php5.c>
@@ -19,3 +24,24 @@
 # RewriteCond %{REQUEST_FILENAME} !-f
 # RewriteCond %{REQUEST_FILENAME} !-d
 # RewriteRule ^/(.*)$ index.php?/$1 [L]
+
+# ------------------------------------------------------------------ speed: compression and browser caching
+# Text responses (pages, JSON, CSS, JS, SVG) compressed: ~70-85% smaller on the wire.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/x-javascript application/json application/xml image/svg+xml font/ttf font/otf
+</IfModule>
+
+# Static files: browsers keep them a day instead of asking the server again on every page.
+# Files linked through asset_url() carry ?v=<modification time> and change address when edited: kept a year.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|map)$">
+        Header set Cache-Control "public, max-age=86400"
+        <IfModule mod_version.c>
+            <IfVersion >= 2.4>
+                <If "%{QUERY_STRING} =~ /(^|&)v=\d+/">
+                    Header set Cache-Control "public, max-age=31536000, immutable"
+                </If>
+            </IfVersion>
+        </IfModule>
+    </FilesMatch>
+</IfModule>

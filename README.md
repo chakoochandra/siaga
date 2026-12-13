@@ -144,3 +144,19 @@ Untuk mengelola dan mengatur otomatisasi notifikasi, buka menu **Pengelolaan Oto
 
 ## KONTAK
 https://dialogwa.com/wa
+
+## KEAMANAN
+Header keamanan, filter spam judi online dan batas jumlah permintaan diatur di `application/config/firewall.php`. File itu ditimpa setiap update; untuk mengubah nilai pada satu instalasi, tambahkan di `application/config/config.php`:
+
+```php
+$config['firewall_override'] = array('rate_guest' => 600);
+```
+
+`.htaccess` menutup akses web ke folder `writable/` (berisi backup database) dan file tersembunyi. Pada server nginx, aturan ini harus dibuat sendiri di konfigurasi nginx.
+
+## THEME CSS (AdminLTE)
+Layout memuat `assets/css/adminlte-custom.min.css`, hasil build dari `assets/plugins/adminlte4/dist/css/adminlte.css`. Setelah mengubah file sumber itu, jalankan:
+
+```
+node assets/css/build-adminlte-custom.mjs
+```
