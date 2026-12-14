@@ -1,9 +1,9 @@
 {
-    "version": "3.50",
-    "released_at": "2026-12-13 22:41:29",
+    "version": "3.51",
+    "released_at": "2026-12-14 07:22:58",
     "min_supported_version": "2.0",
-    "package_url": "https://raw.githubusercontent.com/chakoochandra/siaga/refs/heads/main/updates/release-3.50.zip",
-    "checksum_sha256": "1c0e62623cfc2ec126855b75bd49e734f26749cb87fcb13cdd4ef087b861d196",
+    "package_url": "https://raw.githubusercontent.com/chakoochandra/siaga/refs/heads/main/updates/release-3.51.zip",
+    "checksum_sha256": "a165a90cb18b65a1f4879a0b42fd8dc337f9239a17b6f6edbe83f7188883a24d",
     "mandatory": true,
     "changelog": "optimization",
     "excluded_from_overwrite": [
