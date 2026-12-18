@@ -53,6 +53,16 @@
 </div>
 
 <script type="text/javascript">
+	// ket_ketemu codes from perkara_putusan_pemberitahuan_putusan
+	var PEMBERITAHUAN_KET = {
+		E: 'Elektronik',
+		S: 'Surat Tercatat',
+		W: 'Web/Papan Pengumuman',
+		P: 'Papan Pengumuman Pemda',
+		M: 'Media Massa',
+		R: 'Radio'
+	};
+
 	$(document).ready(function() {
 		initDataTable("#table-disposisi-<?php echo $this->uri->segment(4) ?>-<?php echo $this->uri->segment(5) ?>-<?php echo $this->uri->segment(6) ?>", {
 			title: "<?php echo $title ?>",
@@ -278,6 +288,30 @@
 					className: "dt-center",
 					render: function(data, type, row) {
 						return data ? moment(data).format('Do MMMM YYYY') : '<span class="badge badge-danger">Belum</span>';
+					},
+				},
+				{
+					data: 'tanggal_pemberitahuan_putusan',
+					title: 'Tanggal Pemberitahuan Putusan',
+					className: "dt-center text-nowrap",
+					orderable: false,
+					render: function(data, type, row) {
+						// Latest notification per perkara; resi shown alongside when present
+						if (!data) return type === 'export' ? '' : '-';
+						const tanggal = moment(data).format('Do MMMM YYYY');
+						if (type === 'export') {
+							return tanggal + (row.no_resi_pos ? ' (Resi: ' + row.no_resi_pos + ')' : '');
+						}
+						let html = tanggal;
+						if (PEMBERITAHUAN_KET[row.ket_ketemu]) {
+							html += '<br><span class="badge badge-secondary">' + PEMBERITAHUAN_KET[row.ket_ketemu] + '</span>';
+						}
+						if (row.status_pos == 1) html += ' <span class="badge badge-success">Pos Berhasil</span>';
+						if (row.status_pos == 2) html += ' <span class="badge badge-danger">Pos Kembali</span>';
+						if (row.no_resi_pos) {
+							html += '<br><small class="text-muted">Resi: ' + $('<div>').text(row.no_resi_pos).html() + '</small>';
+						}
+						return html;
 					},
 				},
 			],

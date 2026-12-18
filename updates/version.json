@@ -1,11 +1,11 @@
 {
     "version": "3.51",
-    "released_at": "2026-12-14 07:22:58",
+    "released_at": "2026-12-18 09:40:29",
     "min_supported_version": "2.0",
     "package_url": "https://raw.githubusercontent.com/chakoochandra/siaga/refs/heads/main/updates/release-3.51.zip",
-    "checksum_sha256": "a165a90cb18b65a1f4879a0b42fd8dc337f9239a17b6f6edbe83f7188883a24d",
+    "checksum_sha256": "caea9ab2fe559654a531a4b2a5609500383f8ae2250190f3b2c73af84d047b27",
     "mandatory": true,
-    "changelog": "optimization",
+    "changelog": "update modul monitoring BHT",
     "excluded_from_overwrite": [
         "updates/",
         "uploads/",

@@ -1614,7 +1614,8 @@ table.dataTable tfoot tr>.dtfc-fixed-end {
 table.dataTable tbody tr>.dtfc-fixed-start,
 table.dataTable tbody tr>.dtfc-fixed-end {
 	z-index: 1;
-	/* background-color: rgba(var(--bs-body-bg-rgb), 0.6) */
+	/* solid so scrolled cells don't show through the pinned columns */
+	background-color: var(--bs-body-bg);
 }
 
 table.dataTable tr>.dtfc-fixed-left::after,
@@ -1672,7 +1673,7 @@ html.dark table.dataTable tfoot tr>.dtfc-fixed-end {
 
 html.dark table.dataTable tbody tr>.dtfc-fixed-start,
 html.dark table.dataTable tbody tr>.dtfc-fixed-end {
-	background-color: rgba(var(--dt-html-background-rgb), 0.95)
+	background-color: rgb(var(--dt-html-background-rgb))
 }
 
 html.dark table.dataTable.dtfc-scrolling-left tbody>tr>.dtfc-fixed-left::after {

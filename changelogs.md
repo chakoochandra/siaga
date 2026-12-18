@@ -1,5 +1,8 @@
 ### Update logs:
 
+#### Version 3.51 (18/12/2026)
+- Modul monitoring tanggal BHT ditambahkan kolom tanggal pemberitahuan putusan & nomor resi
+
 #### Version 3.50 (13/12/2026)
 **Optimasi**
 - UPDATE halaman, CSS, dan JavaScript dikirim dalam bentuk terkompresi (Apache mod_deflate)
