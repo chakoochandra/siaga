@@ -6,10 +6,13 @@
 
 	// Folders the update writes: the update is only offered when all of them are writable (Updater::apply() checks it again).
 	// Visitors see the status; the paths, files and commands are for administrators.
-	$this->load->library('update_permissions');
-	$perm_ok    = $this->update_permissions->ok();
-	$perm_items = $this->update_permissions->report();
-	$perm_fix   = $is_admin && !$perm_ok ? $this->update_permissions->fix_commands() : array();
+	// In a view $this is the Loader, which only gets the controller's properties as they were when the view started:
+	// a library loaded here lands on the controller, not on $this. Go through the controller instance.
+	$CI =& get_instance();
+	$CI->load->library('update_permissions');
+	$perm_ok    = $CI->update_permissions->ok();
+	$perm_items = $CI->update_permissions->report();
+	$perm_fix   = $is_admin && !$perm_ok ? $CI->update_permissions->fix_commands() : array();
 ?>
 	<div id="update-banner" class="alert alert-warning">
 		<strong>Tersedia pembaruan: v<span id="ub-version"><?= htmlspecialchars($manifest['version']) ?></span></strong> [<span id="ub-channel-name"><?= htmlspecialchars($channel) ?></span>]
